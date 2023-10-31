@@ -536,7 +536,7 @@ Um link será criado no menu do _RPi Desktop_, na categoria _Internet_. Vá até
 Na janela de propriedades que se abre, clique na aba _Entrada de Desktop_ e no campo _Comando_, escreva o comando @sudo@ antes da linha de comando @pon vpn-derevo@.
 Clique em OK, para fechar a janela.
 Vá novamente em: _Menu>internet>Conectar VPN_ e clique com o botão direito novamente sobre o link Conectar VPN e agora clique em: _Add to desktop_. Vamos testar o atalho.
-Dê um duplo clique sobre o ícone que foi criado na área de trabalho, aguarde por uns 30 segundos e faça os testes de conexão como mostrado acima. [[DerevoPCInstSistOpLn#Verificando-conexão-VPN|Verificando conexão VPN]].
+Dê um duplo clique sobre o ícone que foi criado na área de trabalho, aguarde por uns 30 segundos e faça os testes de conexão como mostrado acima. [[https://github.com/derevobrasil/sugestoes/wiki/Instalar%E2%80%90RPI%E2%80%90OS#desconectado-a-vpn]].
 Para criar o atalho de desconexão, proceda praticamente da mesma forma de criação do atalho de conexão. 
 Faça uma cópia do arquivo de conexão e o renomeie para nome sugestivo a desconexão. Vamos usar _vpn-off.desktop_.
 Altere Nome, os comentários e a linha de execução de comando, utilizando o seguinte código:
