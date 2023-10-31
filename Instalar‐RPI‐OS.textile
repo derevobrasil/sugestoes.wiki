@@ -1,0 +1,634 @@
+h1. %{font-size:18pt}Instalar o Raspberry Pi OS Desktop%
+
+
+Instruções e dicas para a instalação Raspberry Pi OS  Desktop - RPi, baseado em Debian. Aqui será falado sobre as principais configurações a serem feitas.
+
+h2. %{font-size:16pt}Baixando e Criando a Mídia de Instalação%
+ 
+
+Baixe a ISO do Raspberry Pi OS Desktop do site oficial do Raspberry e crie um Pen Drive bootável, com qualquer ferramenta específica para gravar imagem no Pen Drive. Como por exemplo o rufus.
+Essa é uma versão de 32 bits. Como mostrado na documentação oficial:
+
+<pre>
+Debian Buster with Raspberry Pi Desktop
+* Release date: January 11th 2021
+* System: 32-bit
+* Kernel version: 4.19
+* Debian version: 10 (buster)
+* Size: 2,948MB
+
+Show SHA256 file integrity hash:
+</pre>
+
+
+Após o download da imagem e criação do disco de instalação e dar boot no *Derevo | PC* pelo Pen Drive. 
+
+
+h2. %{font-size:16pt}Alterar Sequência de Boot%
+
+
+Ao ligar o *Derevo | PC*, irá aparecer uma tela informando para pressionar as teclas @F7@ ou @Del@, para entrar no setup do equipamento. Apertando @F7@, irá aparecer uma janela azul com algumas linhas com letras brancas, cada linha representa uma forma de dar o boot no equipamento. Busque por uma linha esteja relacionada ao seu Pen Drive. Em nosso caso estamos usando um Pen Drive cuja descrição dele aparece da seguinte forma: _UEFI: Generic Flash Disk 8.07_. Essa descrição irá mudar de acordo com o Pen Drive que esteja sendo usado, como modelo,  tamanho ou outras características do Pen Drive. Uma dica caso não saiba qual opção é o Pen Drive, normalmente um Pen Drive tem uma descrição do tipo: _Generic Flash Disk_ e outra dica é o número _8.07_ no final do nome, que  refere-se ao tamanho do Pen Drive.
+Ao localizar a linha relativa ao Pen Drive, pressione a tecla @<ENTER>@ para que seja dado o boot pelo Pen Drive. Nesse momento avance para o passo Iniciar a instalação.
+Agora, no caso de pressionar a tecla Del, vai aparecer uma tela azul com cinza. Edite as configurações de boot para que ele seja feito pelo Pen Drive.
+Ao entrar no Setup do *Derevo | PC*, utilizando as teclas de navegação do teclado, vá até a aba _boot_, desça até a opção _Boot Option Priorities_ e na opção _Boot Option #1_, use a tecla @<ENTER>@ para escolher o Pen Drive que esteja usando, em nosso caso: _UEFI: Generic Flash Disk 8.07_.  Uma dica caso não saiba qual opção é o Pen Drive, normalmente um Pen Drive tem uma descrição do tipo: _Generic Flash Disk_ é o número _8.07_ no final do nome refere-se ao tamanho do Pen Drive.
+Depois vá na opção _Hard Drive BBS Priorities_ tecle <*ENTER*> e na opção _Boot Option #1_, dê <@ENTER@> novamente e altere também para o Pen Drive que esteja usando. Use a setas de navegação para isso. Dê @<ESC>@, para voltar a tela anterior, use a tecla <@F4@> para salvar e sair ou vá até a opção *Save & Exit* e escolha a  primeira opção *Save Changes and Exit* e confirme.
+
+ 
+h2. %{font-size:16pt}Iniciar a Instalação%
+
+
+Ao dar o boot, escolha a opção _Graphical Install_, escolha a linguagem de instalação, nesse momento o mouse já funciona.  Após a realização dos testes de hardware e carregamento dos drivers, pode aparecer uma tela *Detect network hardware* solicitando que insira um disco com os drivers das placas de rede, escolha a opção *No* e clique em continuar. Após irá aparecer a tela de particionamento de disco, escolha a opção guiada. _Guided - use entrire disk_, clique em continue e depois escolha a entrada que representa o SSD do *Derevo | PC*. Provavelmente haverá duas entradas listadas. Uma será a entrada do SSD do *Derevo | PC* e a outra será a entrada do Pen Drive que está sendo utilizado na instalação. Observe que os tamanhos são diferentes, o SSD, possui o tamanho de 128 GB. Clique em continue.
+Escolha o esquema de particionamento desejado. Para esta instalação usaremos a primeira opção: *All files in one partition* - opção recomendado para usuários sem experiência com o sistema de arquivos Linux. 
+Revise as informações, caso esteja algo errado volte e corrija ou continue, na tela seguinte aparecerá um aviso com informações do disco, clique em continue e na tela seguinte marque a opção *Yes* para que a instalação inicie.
+Após a instalação será mostrado uma tela pedindo que o pen drive seja removido para que o *Derevo | PC* seja reiniciado. Clique em continue para concluir a instalação e depois remova o pen drive.
+Para obter um passo a passo da instalação do _Raspberry Pi OS Desktop_ acesse o site: [[https://projects.raspberrypi.org/en/projects/install-raspberry-pi-desktop]]
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h1. %{font-size:18pt}Configuração do RPi Desktop%
+ 
+
+Após o *Derevo | PC* ter sido reiniciado, vamos fazer as configurações iniciais após carregar o sistema pela primeira vez.
+Conecte-se a rede plugando o cabo de rede em qualquer uma das portas do *Derevo | PC*, nesta instalação vamos plugar na porta _LAN 1_.
+Na tela de boa vindas aparecerá o IP fornecido pelo DHCP, no canto inferior direito, acima do botão próximo. Clique nele.
+Escolha o país e o idioma já será setado para Português Brasil, escolha o fuso horário desejado, para _Mato Grosso_, escolha _Cuiabá_ e clique em Next.
+Vamos usar a seguinte senha como padrão: *wdpc5800** repita a senha.
+Clique em próximo para que o sistema seja atualizado ou clique em Skip para atualizar o SO mais tarde.
+Caso apareça uma mensagem de erro, feche a mensagem de reinicie o *Derevo | PC* e após ele reiniciar  atualize o sistema de forma manual, para isso proceda da seguinte forma:
+*    Primeiramente abre uma janela do terminal
+*    Execute o seguinte comando:
+<pre>
+sudo apt-get update --allow-releaseinfo-change
+</pre>
+
+
+Após a lista de atualizações disponíveis ser carregada, execute o comando de atualização normalmente.
+<pre>
+sudo apt-get upgrade -y
+</pre>
+
+Durante a atualização, será mostrada uma tela com informações de resumo do que será instalado e após será informando o tamanho total dos arquivos que serão baixado e será perguntado se deseja continuar com a instalação, digite *“S“* e pressione <@ENTER@> para continuar. Após a conclusão, pressione *q*, para sair e continuar a instalação.
+
+Após a atualização, irá aparecer uma tela informando que as atualizações foram instaladas, clique em _OK_ para concluir. Quando o prompt de comando for mostrado, digite *exit* e reinicie o *Derevo | PC* para que ele aplique as alterações iniciais que foram feitas. 
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h1. %{font-size:18pt}Configurando as Preferências do SO%
+
+
+Para configurar as preferências do SO, vá no ícone da _Framboesa → Preferências_. Vamos falar das principais configurações que podem ser feitas.
+
+
+h2. %{font-size:16pt}Appearance Settings%
+
+ 
+Para acessar essa configuração, vá no ícone da _Framboesa → Preferências → Appearance Settings_.
+Nesse menu iremos configurar a aparência do Desktop, Barra de Menu, Fontes do Sistema e qual será o tamanho dos ícones adotados pelo sistema.
+
+
+h3. %{font-size:14pt}Aba Desktop%
+
+
+Nesta aba podemos configurar como o Wallpaper se comportará. Qual será a imagem do papel de parede. Podemos definir também qual será a cor de fundo e qual a cor do texto do desktop e podemos também escolher alguns ícones padrões para o desktop.
+
+*Layout*
+
+Nesta opção definimos como a imagem da área de trabalho se comportará, escolhendo entre 6 opções: 
+No imagem - sem imagem
+Centre imagem on screen - colocar a imagem no centro da tela
+Fit image onto screen - ajustar imagem a telas que não sejam widescreen
+Fill screen with image - preencher tela com imagem
+Stretch to cover screen - esticar imagem para cobrir a tela e
+Tile imagem - cobrir tela
+
+*Picture*
+
+Use essa opção para alterar a imagem da área de trabalho.
+
+*Colour*
+Use essa opção para alterar a cor de fundo da área de trabalho.
+
+*Text Colour*
+Use essa opção para alterar a cor da fonte do desktop. 
+
+No rodapé dessa aba, está localizado a opção para habilitar/desabilitar os ícones de Documentos, Lixeira e Discos Montados para serem mostrados ou não na área de trabalho.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h3. %{font-size:14pt}Menu Bar%
+
+
+Esta aba é utilizada para configurar o tamanho dos ícones na barra de tarefas, a posição da barra, a cor e a cor do texto.
+ 
+
+*Size*
+Escolha o tamanho dos ícones na barra de tarefas entre: Pequeno, Médio, Grande e Muito Grande.
+ 
+
+*Position*
+Escolha a posição da barra de tarefas, no topo ou rodapé da tela.
+ 
+
+*Colour*
+Escolha a cor da barra de tarefas
+ 
+
+*Text Colour*
+Escolha a cor da fonte da barra
+!espaço.png!
+
+h3. %{font-size:14pt} Aba System% 
+
+Nessa aba é possível configurar o tamanho da fonte do sistema, a cor para elementos ativos, a cor para o texto ativo e o tamanho do cursor do mouse.
+
+*Font*
+Escolha o tipo, estilo e tamanho da fonte.
+ 
+
+*Highlight Colour*
+Escolha a cor para as janelas ativos. Clique no botão que está com a cor e na tela seguinte em Color Name digite o seguinte código da cor:
+<pre>
+#BF2364
+</pre>
+
+Após clique em OK.
+
+
+*Highlight Text Colour*
+Escolha a cor da fonte das janelas ativas.
+
+
+*Mouse Cursor*
+Escolha o tamanho do ponteiro do mouse entre: pequeno, médio e grande.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h2. %{font-size:16pt}Aba Defaults%
+
+
+Nessa aba é definido o tamanho dos ícones de acordo com o tamanho de tela q está sendo usada. É possível escolher entre tela pequena, media e grande.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h3. %{font-size:14pt}Raspberry Pi Configuration%
+ 
+
+Estas são as principais configurações do SO. Pois neta tela poderá ser feita a configuração e alteração da senha de acesso, alterar o nome do equipamento, a forma como o sistema inicializa, entre outras configurações.
+Para acessa essa configuração clique no ícone da _framboesa depois em Preferências → Raspberry Pi Configuration_
+Na janela que se abre, na aba _System_, será mostrado as diversas opções abaixo.
+
+ 
+h3. %{font-size:14pt}Aba System%
+
+
+*Password - Alterando a senha do usuário logado.*
+A primeira opção da aba _System_ é a opção: _alteração de senha_. Clique no botão _Change Password_ e digite a senha desejada, confirme-a e depois clique em OK. e OK novamente para fechar a janela de preferências. Esta é a senha que foi definida após a instalação do sistema operacional.
+ 
+
+*Hostname - Alterando o nome do Derevo | PC*
+A segunda opção da aba _System_ é a opção: _hostname_. Para alterar o nome do *Derevo | PC*, basta apagar o nome que está informado e digitar o nome escolhido. 
+Para padronizar vamos usar o nome do equipamento da seguinte forma:
+O nome “DEREVOPC” + o número da etiqueta de patrimônio sem o grupo de patrimônio, ou seja, apenas os números após a “/” com todos os zeros do número.
+*Ex.*: 
+   *DEREVOPC0000001*
+ 
+
+*Boot - Alterar a forma como o SO abre*
+A terceira opção da aba _System_ é a opção: _boot_, onde pode ser informado se é para o SO abrir em modo Gráfico (@To Desktop@) ou modo texto (@To CLI@).
+
+*Auto Login - Configurar solicitação da senha*
+A quarta opção da aba _System_ é a opção: _Auto Login_ que permite que o SO solicite a entrada da senha todas as vezes que for logar no sistema, marcando/desmarcando a opção _Login as user 'pi'_. Deixando a opção marcada a senha não é solicitada. Desmarcando, será solicitado o usuário e senha em todos os logins. _Padrão marcado_.
+ 
+
+*Network at boot - Alterado a forma de Boot*
+A quinta opção da aba _System_ é a opção: _Network at Boot_, que tem a opção para que seja esperada até que uma conexão de rede esteja disponível para que o boot seja completado. _Padrão: Do not wait_ - Não esperar por rede.
+
+
+*Splash Screen - Alterando como é mostrado a solicitação do boot*
+A sexta opção da aba _System_ é a opção: _Splash Screen_, que permite que o boot seja mostrado de forma gráfica ou de modo texto, uma tabela para a escolha da forma de início do sistema. Normal, recovery, etc. _Padrão: Enable_ - Habilitado.
+!espaço.png!
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h3. %{font-size:14pt}Aba Display%
+
+
+Na aba _Display_, será mostrado as opções abaixo:
+ 
+
+*Pixel Doubling*
+Habilite está opção quando estiver utilizando telas de alta resolução. Padrão desabilitado
+ 
+
+*Screen Blanking - Ativando / Desativando a Proteção de tela*
+Para configurar o sistema para ativar/desativar a proteção de tela, após um determinado período de inatividade habilite/desabilite a opção _Screen Blanking_.
+Para  saber qual é o tempo para ativação da proteção de tela use o seguinte:
+<pre>
+cat /sys/module/kernel/parameters/consoleblank
+</pre>
+
+
+Para alterar o tempo de ativação edite o seguinte arquivo:
+<pre>
+sudo nano /boot/cmdline.txt
+</pre>
+
+
+O arquivo @/boot/cmdline.txt@ contém uma única linha de texto. Adicione @consoleblank=n@ para deixar o console em branco após _n_ segundos de inatividade. Por exemplo: @consoleblank=300@. Fará com que o console fique em branco após 300 segundos, 5 minutos de inatividade. Certifique-se de adicionar sua opção consoleblank em uma única linha de texto no arquivo cmdline.txt. 
+Para desabilitar a tela em branco, defina @consoleblank=0@ ou desabilite a _Screen Blanking_.
+Você também pode usar a ferramenta _raspi-config_ para desativar a tela em branco. Observe que a configuração de tela em branco no _raspi-config_ também controla a tela em branco quando a área de trabalho gráfica está em execução.
+Outra opção seria a instalação de um _screensaver_ gráfico (Opcional). Para isso instale o seguinte aplicativo:
+<pre>
+sudo apt install xscreensaver
+</pre>
+ 
+!espaço.png!
+Para encontrar o aplicativo _Screensaver_ após a instalação, vá no menu Preferências: ele oferece muitas opções para configurar o protetor de tela, incluindo desativá-lo completamente. App não testado.
+Para mais informações acesse a documentação: [[https://www.raspberrypi.org/documentation/configuration/screensaver.md]].
+!espaço.png!
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h3. %{font-size:14pt}Aba interfaces%
+
+
+No _Raspbian_ existem várias configurações que podem ser feitas nessa aba, tipo SSH, VNC, entre outras. Mas, no Raspberry Desktop existe apenas a opção de habilitar ou desabilitar o acesso SSH. _Padrão: Desable - desabilitado_.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h3. %{font-size:14pt}Aba Localisation%
+
+
+Esta aba é usada para as configurações de localidade, idioma, fuso horário , entre outras.
+
+
+*Locale*
+Clique no botão Set Local para configurar o idioma, o País e qual o formato de caractere será usado.
+
+
+*Timezone*
+Clique no botão _Set Timezone_, para configurar o fuso horário, onde a Área deve estar configurada como: _América_ e a opção _Location_ deve estar como: _Cuiabá_.
+Após ter feito todas as configurações será perguntando se deseja reiniciar o sistema agora ou mais tarde. Clique em _Yes_, para que o sistema reinicie e ative as alterações feitas, principalmente a alteração no nome do equipamento. 
+Após ter passado por todas as abas e feito as alterações necessárias, clique em _OK_. Será solicitado que reinicie o *Derevo PC*, clique em YES, para reiniciar e ativar as alterações feitas.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h2. %{font-size:16pt}Ocultar barra de tarefas automaticamente%
+
+
+!/redmine/images/wiki_edit.png!
+>É recomendável realizar está configuração ao final de toda a configuração para facilitar a utilização da barra de tarefas.
+
+Ocultar a barra de tarefas automaticamente para ser possível maximizar a área de trabalho e dificultar o fechamento do sistema de forma incorreta pelo usuário.
+Para ocultar a barra de tarefas siga os seguintes passos:
+*    Clique com o botão direto do mouse sobre a barra de tarefas
+*    Vá em configurações do painel
+*    Clique na aba Avançado 
+*    Vá até a opção _Esconder automaticamente_ e marque esta opção.
+
+É possível alterar o tamanho da barra quando oculta, basta alterar o tamanho na opção: _tamanho quando minimizado_. Tamanho _padrão de 2 pixel_.
+
+>Lembrando que diminuir esse tamanho para 1 pixel pode dificultar a utilização da barra quando necessário.
+
+
+p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
+
+
+h1. %{font-size:18pt}Configurar o acesso a VPN%
+
+
+
+h2. %{font-size:16pt}Configurar cliente VPN%
+ 
+
+VPN ou Virtual Private Network é uma forma comum de proteger uma conexão com a Internet usando criptografia. Caso o servidor de VPN seja um Windows Server, provavelmente ele usará o, protocolo PPP(Point-to-Point Protocol).
+Ter uma conexão criptografada entre você e um servidor VPN confiável significa que seu tráfego na Internet está protegido contra bisbilhoteiros. Pode ser qualquer pessoa na mesma rede Wi-Fi que você, seu ISP ou até mesmo governos.
+
+h3. %{font-size:14pt}Instalando o software da VPN%
+
+
+Primeiro, em uma janela de terminal, precisamos atualizar nossos repositórios, nosso sistema operacional Raspberry Pi Desktop e instalar o PPTP para Linux.
+<pre>
+sudo apt-get update -y
+sudo apt-get upgrade -y
+sudo apt-get install -y pptp-linux
+</pre>
+
+
+Crie um arquivo de configuração em: @/etc/ppp/peers/@, um diretório protegido por superusuário, portanto, precisará executar a elevação de permissão com comando @sudo@ ou  executar em modo @root@. Dê um nome sugestivo ao arquivo, tipo: @vpn-derevo@.
+<pre>
+sudo nano /etc/ppp/peers/vpn-derevo
+</pre>
+
+
+Coloque o conteúdo a seguir para criar o script de conexão:
+<pre>
+pty "pptp 201.71.159.184 --nolaunchpppd --debug"
+name <usuárioAD>
+password <senha>
+remotename PPTP
+require-mppe-128
+require-mschap-v2
+refuse-eap
+refuse-pap
+refuse-chap
+refuse-mschap
+lock
+noauth
+nobsdcomp
+nodeflate
+ipparam vpn-derevo
+debug
+persist
+maxfail 0
+defaultroute
+replacedefaultroute
+usepeerdns
+</pre>
+
+
+*name* _nome_
+
+Defina o nome do sistema local para fins de autenticação como name . Esta é uma opção privilegiada. Com esta opção, o pppd usará as linhas nos arquivos de segredos que têm o nome como o segundo campo ao procurar um segredo para usar na autenticação do par. Além disso, a menos que seja substituído pela opção de usuário , o nome será usado como o nome a ser enviado ao ponto ao autenticar o sistema local para o ponto. (Observe que o pppd não acrescenta o nome de domínio ao nome .)
+
+
+*password* _senha_
+Especifica a senha a ser usada para autenticação no par. O uso dessa opção é desencorajado, pois a senha provavelmente ficará visível para outros usuários no sistema (por exemplo, usando ps(1)).
+ 
+
+*remotename* _name_
+Defina o nome assumido do sistema remoto para fins de autenticação como _name_.
+ 
+
+*require-mppe-128*
+Requer o uso de MPPE (Microsoft Point to Point Encryption), com criptografia de 128 bits.
+ 
+
+*require-mschap-v2*
+Exija que o par se autentique usando a autenticação MS-CHAPv2 [Microsoft Challenge Handshake Authentication Protocol, Versão 2].
+ 
+
+*refuse-eap*
+Com esta opção, o pppd não concordará em se autenticar no par usando EAP [Extensible Authentication Protocol]. 
+ 
+
+*refuse-pap*
+Com esta opção, o pppd não concordará em se autenticar no par usando PAP [Password Authentication Protocol].
+ 
+
+*refuse-chap*
+Com esta opção, o pppd não concordará em se autenticar no par usando o CHAP [Challenge Handshake Authentication Protocol]..
+ 
+
+*refuse-mschap*
+Com esta opção, o pppd não concordará em se autenticar no par usando o MS-CHAP [Microsoft Challenge Handshake Authentication Protocol].
+ 
+
+*lock*
+Especifica que o pppd deve criar um arquivo de bloqueio no estilo UUCP para o dispositivo serial para garantir acesso exclusivo ao dispositivo. Por padrão, o pppd não criará um arquivo de bloqueio.
+ 
+
+*noauth*
+Não exija que o par se autentique. Esta opção é privilegiada.
+ 
+
+Não solicita que o par comprima os pacotes que ele envia, usando o esquema BSD-Compress.
+ 
+
+*nodeflate*
+Desativa a compressão Deflate; O pppd não solicitará ou concordará em compactar pacotes usando o esquema Deflate.
+ 
+
+*ipparam* _string_
+Fornece um parâmetro extra para os scripts ip-up, ip-pre-up e ip-down. Se esta opção for fornecida, a string fornecida será fornecida como o 6º parâmetro para esses scripts.
+ 
+
+*debug*
+Habilita recursos de depuração de conexão. Se esta opção for fornecida, o pppd registrará o conteúdo de todos os pacotes de controle enviados ou recebidos em um formato legível. Os pacotes são registrados através do syslog com daemon de facilidade e depuração de nível . Essas informações podem ser direcionadas para um arquivo configurando /etc/syslog.conf apropriadamente (consulte syslog.conf(5)).
+ 
+
+*persist*
+Não saia após o término de uma conexão; em vez disso, tente reabrir a conexão. A opção _maxfail_ ainda tem efeito em conexões persistentes.
+ 
+
+*maxfail* _n_
+Encerre após n tentativas consecutivas de conexão com falha. Um valor de _0_ significa sem limite. O valor _padrão é 10_.
+ 
+
+*defaultroute*
+Adicione uma rota padrão às tabelas de roteamento do sistema, usando o par como gateway, quando a negociação IPCP for concluída com êxito. Esta entrada é removida quando a conexão PPP é interrompida. Esta opção é privilegiada se a opção _nodefaultroute_ tiver sido especificada.
+ 
+
+*replacedefaultroute*
+Esta opção é um sinalizador para a opção de rota padrão. Se defaultroute for definido e este sinalizador também for definido, o pppd substituirá uma rota padrão existente pela nova rota padrão.
+ 
+
+*usepeerdns*
+Peça ao par até 2 endereços de servidor DNS. Os endereços fornecidos pelo par (se houver) são passados ​​para o script @/etc/ppp/ip-up@ nas variáveis ​​de ambiente DNS1 e DNS2, e a variável de ambiente USEPEERDNS será definida como _1_. Além disso, o pppd criará um arquivo @/etc/ppp/resolv.conf@ contendo uma ou duas linhas de servidor de nomes com o(s) endereço(s) fornecido(s) pelo par.
+!espaço.png!
+
+
+
+h3. %{font-size:14pt}Conectar VPN%
+
+
+Para executar o comando _pptp_, apesar da documentação dizer que pode ser usado o nome da conexão, utilize o IP do servidor da VPN. Em nosso caso: *201.71.159.184*.
+O PPTP para Linux também instalou dois scripts Bash que são usados ​​para conectar e desconectar do servidor VPN PPTP.
+Eles estão localizados em: @/usr/bin/pon@ e @/usr/bin/poff@, são scripts que chamam o aplicativo @/usr/sbin/pppd@. _pppd_ conhecido como _Point-to-Point Protocol Daemon_ é um programa complicado, mas se necessário, seu manual com uma lista infinita de opções pode ser encontrado em: [[http://ppp.samba.org/pppd.html]].
+Para conectar a VPN execute o script mencionado acima da seguinte forma:
+<pre>
+sudo pon vpn-derevo
+</pre>
+
+
+h3. %{font-size:14pt}Verificando conexão VPN%
+
+!espaço.png!
+Para verificar se a conexão da VPN foi bem sucedida, existe diversas formas, uma delas é usar o seguinte comando: @ifconfig -s@. Deve ser listado o protocolo ponto a ponto _ppp0_.
+<pre>
+ifconfig -s
+</pre>
+!/redmine/images/ticket_checked.png!
+<pre>
+pi@raspberry:/usr/share/applications $ ifconfig -s
+Iface     MTU    RX-OK RX-ERR RX-DRP RX-OVR     TX-OK TX-ERR TX-DRP TX-OVR Flg
+eth0     1500  3316464      0      0      0   3159986      0      0      0 BMdRU
+eth1     1500        0      0      0      0         0      0      0      0 BMdU
+lo      65536        8      0      0      0         8      0      0      0 LRU
+ppp0     1396       75      0      0      0        79      0      0      0 MOPRU
+</pre>
+ 
+
+Ou pode ser executado um @ping@ para algum endereço da rede interna da _Derevo_, como por exemplo, para o servidor de Domínio da Derevo:
+<pre>
+ping 192.168.36.235
+</pre>
+!/redmine/images/ticket_checked.png!
+<pre>
+pi@raspberry:~ $ ping 192.168.36.235
+PING 192.168.36.235 (192.168.36.235) 56(84) bytes of data.
+64 bytes from 192.168.36.235: icmp_seq=1 ttl=127 time=10.1 ms
+64 bytes from 192.168.36.235: icmp_seq=2 ttl=127 time=11.1 ms
+64 bytes from 192.168.36.235: icmp_seq=3 ttl=127 time=10.3 ms
+64 bytes from 192.168.36.235: icmp_seq=4 ttl=127 time=11.0 ms
+64 bytes from 192.168.36.235: icmp_seq=5 ttl=127 time=10.5 ms
+</pre> 
+
+
+Ou também executar o comando _htop_. Verificar na listagem dos serviços abertos se há uma linha iniciada com o protocolo _pptp_.
+
+h3. %{font-size:14pt}Desconectado a VPN%
+
+Para desconectar da VPN execute o seguinte comando:
+<pre>
+sudo poff -a
+</pre>
+
+
+ou
+ 
+<pre>
+sudo poff vpn-derevo
+</pre>
+
+
+h3. %{font-size:14pt}Verificando os Logs%
+
+!espaço.png!
+O PPTP para Linux possui um arquivo de log que também pode ser útil para solução de problemas. Ele é encontrado em @/var/log/messages@. O comando @tail@ normalmente exibe as últimas 10 linhas do arquivo de texto, mas quando é combinado com a opção _-f follow_, exibe o texto mais recente anexado ao arquivo.
+<pre>
+tail -f /var/log/messages
+</pre>
+ 
+
+Pressione @Ctrl+C@ para parar a execução.
+Pode ser usado também o seguinte comando para uma listagem completa do log da conexão:
+<pre>
+pon $FILENAME debug dump logfd 2 nodetach
+</pre>
+ 
+
+Ou pode ser executado o comando @pppd@ de forma direta:
+<pre>
+pppd pty '201.71.159.184 --nolaunchpppd' call vpn-derevo debug dump logfd 2 nodetach
+</pre>
+
+
+h3. %{font-size:14pt}Deletando uma VPN%
+
+
+Para deletar uma VPN utilize o comando @pptpsetup@, da seguinte forma:
+<pre>
+sudo pptpsetup --delete [tunnel name]
+</pre>
+
+
+h2. %{font-size:16pt}Criando atalho para conexão e desconexão%
+
+Para criar um atalho na área de trabalho para facilitar a conexão e desconexão da VPN, crie um arquivo em: @/usr/share/applications@ e informe o seguinte código:
+<pre>
+[Desktop Entry]
+Name=Conectar VPN
+Icon=
+Type=Application
+Categories=Internet;
+Exec=pon vpn-derevo
+StartupNotify=false
+Terminal=true
+Comment=Inicia a conexão com a VPN da Derevo
+Categories=Application;Network;RemoteAccess;
+</pre>
+
+
+Dê um nome sugestivo com a extensão @.desktop@. Vamos chamá-lo de _vpn.desktop_.
+Um link será criado no menu do _RPi Desktop_, na categoria _Internet_. Vá até a categoria Internet e clique com o botão direito sobre o link _Conectar VPN_. Depois clique em Properties.
+Na janela de propriedades que se abre, clique na aba _Entrada de Desktop_ e no campo _Comando_, escreva o comando @sudo@ antes da linha de comando @pon vpn-derevo@.
+Clique em OK, para fechar a janela.
+Vá novamente em: _Menu>internet>Conectar VPN_ e clique com o botão direito novamente sobre o link Conectar VPN e agora clique em: _Add to desktop_. Vamos testar o atalho.
+Dê um duplo clique sobre o ícone que foi criado na área de trabalho, aguarde por uns 30 segundos e faça os testes de conexão como mostrado acima. [[DerevoPCInstSistOpLn#Verificando-conexão-VPN|Verificando conexão VPN]].
+Para criar o atalho de desconexão, proceda praticamente da mesma forma de criação do atalho de conexão. 
+Faça uma cópia do arquivo de conexão e o renomeie para nome sugestivo a desconexão. Vamos usar _vpn-off.desktop_.
+Altere Nome, os comentários e a linha de execução de comando, utilizando o seguinte código:
+<pre>
+[Desktop Entry]
+Name=Desconectar VPN
+Icon=
+Type=Application
+Categories=Internet;
+Exec=poff vpn-derevo
+StartupNotify=false
+Terminal=true
+Comment=Desconecta a conexão com a VPN da Derevo
+Categories=Application;Network;RemoteAccess;
+</pre>
+ 
+
+Proceda da mesma forma que no arquivo de conexão.
+Após criar o arquivo na área de trabalho, realize o teste de conexão e verifique que a conexão _ppp0_, foi desfeita.
+
+h2. %{font-size:16pt}Códigos de erros retornados%
+
+
+O status de saída do pppd é definido para indicar se algum erro foi detectado ou o motivo pelo qual o link foi encerrado. Os valores usados ​​são:
+*0* Pppd foi desconectado ou, de outra forma, a conexão foi estabelecida com sucesso e encerrada a pedido do par.
+*1* Ocorreu um erro imediatamente fatal de algum tipo, como falha em uma chamada de sistema essencial ou falta de memória virtual.
+*2* Foi detectado um erro no processamento das opções fornecidas, como a utilização de duas opções mutuamente exclusivas.*
+*3* Pppd não é setuid-root e o usuário chamador não é root.
+*4* O kernel não suporta PPP, por exemplo, o driver do kernel PPP não está incluído ou não pode ser carregado.
+*5* Pppd terminou porque foi enviado um sinal SIGINT, SIGTERM ou SIGHUP.
+*6* A porta serial não pôde ser bloqueada.
+*7* A porta serial não pôde ser aberta.
+*8* O script de conexão falhou (retornou um status de saída diferente de zero).
+*9* O comando especificado como argumento para a opção pty não pôde ser executado.
+*10* A negociação PPP falhou, ou seja, não chegou ao ponto em que pelo menos um protocolo de rede (por exemplo, IP) estava rodando.
+*11* O sistema de mesmo nível falhou (ou se recusou) a se autenticar.
+*12* O link foi estabelecido com sucesso e encerrado porque estava ocioso.
+*13* O link foi estabelecido com sucesso e encerrado porque o limite de tempo de conexão foi atingido.
+*14* O retorno de chamada foi negociado e uma chamada recebida deve chegar em breve.
+*15* O link foi encerrado porque o par não está respondendo às solicitações de eco.
+*16* O link foi encerrado pelo desligamento do modem.
+*17* A negociação PPP falhou porque o loopback serial foi detectado.
+*18* O script init falhou (retornou um status de saída diferente de zero).
+*19* Falhamos em nos autenticar para o par.
+
+
+h1. %{font-size:18pt}Configurando acesso VPN no celular%
+
+
+Para configurar o acesso VPN no sistema _Android_, vá em: _Configurações → Conexão e Compartilhamento_, dependendo da versão do Android, será apenas _Conexões_. Após ative o item _VPN_ e clique em _adicionar VPN_.
+Preencha os dados solicitados como: 
+> *Nome da VPN*: _VPN Derevo_
+> *Endereço do servidor*: _vpn.derevo.com.br_
+> *Tipo de criptografia*: _PPTP_
+> *Usuário*: _usuário do domínio_ e 
+> *senha*: _senha utilizada no acesso ao domínio_.
+Não é necessário preencher nenhum dos dados avançados.
+Basta salvar os dados, que a conexão já será estabelecida. Ao conectar será mostrado na barra de notificações do celular um ícone escrito *VPN*.
+
+
+
+Fontes:
+[[https://devtidbits-com.translate.goog/2013/02/19/using-a-point-to-point-tunnelling-protocol-virtual-private-network-pptp-vpn-client-on-a-raspberry-pi/?_x_tr_sl=auto&_x_tr_tl=pt&_x_tr_hl=pt-BR]]
+[[https://forums.raspberrypi.com/viewtopic.php?t=185774]]
+[[https://forums.raspberrypi.com/viewforum.php?f=36&sid=7931171f1ef0dc2913906a4b1a7eee9e]]
+[[https://forums.raspberrypi.com/viewforum.php?f=66&sid=7931171f1ef0dc2913906a4b1a7eee9e]]
+[[https://www.vpnanswers.com/setup-pptp-vpn-raspberry-pi/]]
+[[https://ppp.samba.org/pppd.html]]
+
+---
