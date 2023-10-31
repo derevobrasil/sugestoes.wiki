@@ -1,7 +1,9 @@
 h1. %{font-size:18pt}Instalar o Raspberry Pi OS Desktop%
 
 
+
 Instruções e dicas para a instalação Raspberry Pi OS  Desktop - RPi, baseado em Debian. Aqui será falado sobre as principais configurações a serem feitas.
+
 
 h2. %{font-size:16pt}Baixando e Criando a Mídia de Instalação%
  
@@ -433,12 +435,11 @@ sudo pon vpn-derevo
 
 h3. %{font-size:14pt}Verificando conexão VPN%
 
-!espaço.png!
+
 Para verificar se a conexão da VPN foi bem sucedida, existe diversas formas, uma delas é usar o seguinte comando: @ifconfig -s@. Deve ser listado o protocolo ponto a ponto _ppp0_.
 <pre>
 ifconfig -s
 </pre>
-!/redmine/images/ticket_checked.png!
 <pre>
 pi@raspberry:/usr/share/applications $ ifconfig -s
 Iface     MTU    RX-OK RX-ERR RX-DRP RX-OVR     TX-OK TX-ERR TX-DRP TX-OVR Flg
