@@ -44,8 +44,6 @@ Após a instalação será mostrado uma tela pedindo que o pen drive seja removi
 Para obter um passo a passo da instalação do _Raspberry Pi OS Desktop_ acesse o site: [[https://projects.raspberrypi.org/en/projects/install-raspberry-pi-desktop]]
 
 
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
-
 
 h1. %{font-size:18pt}Configuração do RPi Desktop%
  
@@ -73,8 +71,6 @@ Durante a atualização, será mostrada uma tela com informações de resumo do 
 
 Após a atualização, irá aparecer uma tela informando que as atualizações foram instaladas, clique em _OK_ para concluir. Quando o prompt de comando for mostrado, digite *exit* e reinicie o *Derevo | PC* para que ele aplique as alterações iniciais que foram feitas. 
 
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h1. %{font-size:18pt}Configurando as Preferências do SO%
@@ -116,9 +112,6 @@ Use essa opção para alterar a cor de fundo da área de trabalho.
 Use essa opção para alterar a cor da fonte do desktop. 
 
 No rodapé dessa aba, está localizado a opção para habilitar/desabilitar os ícones de Documentos, Lixeira e Discos Montados para serem mostrados ou não na área de trabalho.
-
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h3. %{font-size:14pt}Menu Bar%
@@ -168,16 +161,10 @@ Escolha a cor da fonte das janelas ativas.
 Escolha o tamanho do ponteiro do mouse entre: pequeno, médio e grande.
 
 
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
-
-
 h2. %{font-size:16pt}Aba Defaults%
 
 
 Nessa aba é definido o tamanho dos ícones de acordo com o tamanho de tela q está sendo usada. É possível escolher entre tela pequena, media e grande.
-
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h3. %{font-size:14pt}Raspberry Pi Configuration%
@@ -218,8 +205,6 @@ A quinta opção da aba _System_ é a opção: _Network at Boot_, que tem a opç
 A sexta opção da aba _System_ é a opção: _Splash Screen_, que permite que o boot seja mostrado de forma gráfica ou de modo texto, uma tabela para a escolha da forma de início do sistema. Normal, recovery, etc. _Padrão: Enable_ - Habilitado.
 !espaço.png!
 
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
-
 
 h3. %{font-size:14pt}Aba Display%
 
@@ -256,18 +241,12 @@ sudo apt install xscreensaver
 !espaço.png!
 Para encontrar o aplicativo _Screensaver_ após a instalação, vá no menu Preferências: ele oferece muitas opções para configurar o protetor de tela, incluindo desativá-lo completamente. App não testado.
 Para mais informações acesse a documentação: [[https://www.raspberrypi.org/documentation/configuration/screensaver.md]].
-!espaço.png!
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h3. %{font-size:14pt}Aba interfaces%
 
 
 No _Raspbian_ existem várias configurações que podem ser feitas nessa aba, tipo SSH, VNC, entre outras. Mas, no Raspberry Desktop existe apenas a opção de habilitar ou desabilitar o acesso SSH. _Padrão: Desable - desabilitado_.
-
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h3. %{font-size:14pt}Aba Localisation%
@@ -286,8 +265,6 @@ Após ter feito todas as configurações será perguntando se deseja reiniciar o
 Após ter passado por todas as abas e feito as alterações necessárias, clique em _OK_. Será solicitado que reinicie o *Derevo PC*, clique em YES, para reiniciar e ativar as alterações feitas.
 
 
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
-
 
 h2. %{font-size:16pt}Ocultar barra de tarefas automaticamente%
 
@@ -305,9 +282,6 @@ Para ocultar a barra de tarefas siga os seguintes passos:
 É possível alterar o tamanho da barra quando oculta, basta alterar o tamanho na opção: _tamanho quando minimizado_. Tamanho _padrão de 2 pixel_.
 
 >Lembrando que diminuir esse tamanho para 1 pixel pode dificultar a utilização da barra quando necessário.
-
-
-p>. [[DerevoPCInstSistOperacionaisInstRPI#Instalar o Raspberry Pi OS Desktop|Voltar ao início da página]]
 
 
 h1. %{font-size:18pt}Configurar o acesso a VPN%
