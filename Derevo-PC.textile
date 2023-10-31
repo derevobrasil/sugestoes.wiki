@@ -11,4 +11,4 @@ h2. Aplicativo
 
 * *Instalação de Sistemas Operacionais*
 ** [[DerevoPCInstSistOperacionaisInstRPI|Instalar o Raspberry Pi OS Desktop]]
-** [[DerevoPCInstSistOperacionaisWin10|Configuração do Windows 10]]
+** href"https://github.com/derevobrasil/sugestoes/wiki/Derevo-%7C-Documenta%C3%A7%C3%A3o#configura%C3%A7%C3%A3o-do-windows-10-"
