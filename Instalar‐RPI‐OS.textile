@@ -59,15 +59,11 @@ Clique em próximo para que o sistema seja atualizado ou clique em Skip para atu
 Caso apareça uma mensagem de erro, feche a mensagem de reinicie o *Derevo | PC* e após ele reiniciar  atualize o sistema de forma manual, para isso proceda da seguinte forma:
 *    Primeiramente abre uma janela do terminal
 *    Execute o seguinte comando:
-<pre>
-sudo apt-get update --allow-releaseinfo-change
-</pre>
+<pre> sudo apt-get update --allow-releaseinfo-change </pre>
 
 
 Após a lista de atualizações disponíveis ser carregada, execute o comando de atualização normalmente.
-<pre>
-sudo apt-get upgrade -y
-</pre>
+<pre> sudo apt-get upgrade -y </pre>
 
 Durante a atualização, será mostrada uma tela com informações de resumo do que será instalado e após será informando o tamanho total dos arquivos que serão baixado e será perguntado se deseja continuar com a instalação, digite *“S“* e pressione <@ENTER@> para continuar. Após a conclusão, pressione *q*, para sair e continuar a instalação.
 
@@ -136,7 +132,7 @@ Escolha a cor da barra de tarefas
 
 *Text Colour*
 Escolha a cor da fonte da barra
-!espaço.png!
+
 
 h3. %{font-size:14pt} Aba System% 
 
@@ -221,26 +217,20 @@ Habilite está opção quando estiver utilizando telas de alta resolução. Padr
 *Screen Blanking - Ativando / Desativando a Proteção de tela*
 Para configurar o sistema para ativar/desativar a proteção de tela, após um determinado período de inatividade habilite/desabilite a opção _Screen Blanking_.
 Para  saber qual é o tempo para ativação da proteção de tela use o seguinte:
-<pre>
-cat /sys/module/kernel/parameters/consoleblank
-</pre>
+<pre> cat /sys/module/kernel/parameters/consoleblank </pre>
 
 
 Para alterar o tempo de ativação edite o seguinte arquivo:
-<pre>
-sudo nano /boot/cmdline.txt
-</pre>
+<pre> sudo nano /boot/cmdline.txt </pre>
 
 
 O arquivo @/boot/cmdline.txt@ contém uma única linha de texto. Adicione @consoleblank=n@ para deixar o console em branco após _n_ segundos de inatividade. Por exemplo: @consoleblank=300@. Fará com que o console fique em branco após 300 segundos, 5 minutos de inatividade. Certifique-se de adicionar sua opção consoleblank em uma única linha de texto no arquivo cmdline.txt. 
 Para desabilitar a tela em branco, defina @consoleblank=0@ ou desabilite a _Screen Blanking_.
 Você também pode usar a ferramenta _raspi-config_ para desativar a tela em branco. Observe que a configuração de tela em branco no _raspi-config_ também controla a tela em branco quando a área de trabalho gráfica está em execução.
 Outra opção seria a instalação de um _screensaver_ gráfico (Opcional). Para isso instale o seguinte aplicativo:
-<pre>
-sudo apt install xscreensaver
-</pre>
+<pre> sudo apt install xscreensaver </pre>
  
-!espaço.png!
+
 Para encontrar o aplicativo _Screensaver_ após a instalação, vá no menu Preferências: ele oferece muitas opções para configurar o protetor de tela, incluindo desativá-lo completamente. App não testado.
 Para mais informações acesse a documentação: [[https://www.raspberrypi.org/documentation/configuration/screensaver.md]].
 
@@ -271,7 +261,7 @@ Após ter passado por todas as abas e feito as alterações necessárias, clique
 h2. %{font-size:16pt}Ocultar barra de tarefas automaticamente%
 
 
-!/redmine/images/wiki_edit.png!
+
 >É recomendável realizar está configuração ao final de toda a configuração para facilitar a utilização da barra de tarefas.
 
 Ocultar a barra de tarefas automaticamente para ser possível maximizar a área de trabalho e dificultar o fechamento do sistema de forma incorreta pelo usuário.
@@ -300,22 +290,17 @@ h3. %{font-size:14pt}Instalando o software da VPN%
 
 
 Primeiro, em uma janela de terminal, precisamos atualizar nossos repositórios, nosso sistema operacional Raspberry Pi Desktop e instalar o PPTP para Linux.
-<pre>
-sudo apt-get update -y
+<pre>sudo apt-get update -y
 sudo apt-get upgrade -y
-sudo apt-get install -y pptp-linux
-</pre>
+sudo apt-get install -y pptp-linux </pre>
 
 
 Crie um arquivo de configuração em: @/etc/ppp/peers/@, um diretório protegido por superusuário, portanto, precisará executar a elevação de permissão com comando @sudo@ ou  executar em modo @root@. Dê um nome sugestivo ao arquivo, tipo: @vpn-derevo@.
-<pre>
-sudo nano /etc/ppp/peers/vpn-derevo
-</pre>
+<pre> sudo nano /etc/ppp/peers/vpn-derevo </pre>
 
 
 Coloque o conteúdo a seguir para criar o script de conexão:
-<pre>
-pty "pptp 201.71.159.184 --nolaunchpppd --debug"
+<pre>pty "pptp 201.71.159.184 --nolaunchpppd --debug"
 name <usuárioAD>
 password <senha>
 remotename PPTP
