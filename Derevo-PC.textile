@@ -1,0 +1,14 @@
+h1. Wiki Derevo PC
+
+Bem Vindo ao Wiki Derevo PC.
+
+
+Documentação criada para orientar a instalação do Derevo | PC para posterior instalação do Derevo | PDV nos sistemas operacionais Windows e Linux.
+Esta documentação será dividida em duas partes. Uma para o sistema operacional Linux, nas distribuições Ubuntu e Raspberry Pi OS, baseado no Debian 10, juntamente com suas dependências e configurações. 
+A outra parte será para o sistema operacional Windows 10, também com suas configurações e suas dependências.
+
+h2. Aplicativo
+
+* *Instalação de Sistemas Operacionais*
+** [[DerevoPCInstSistOperacionaisInstRPI|Instalar o Raspberry Pi OS Desktop]]
+** [[DerevoPCInstSistOperacionaisWin10|Configuração do Windows 10]]
