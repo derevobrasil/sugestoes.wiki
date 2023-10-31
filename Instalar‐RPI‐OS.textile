@@ -33,7 +33,7 @@ Ao ligar o *Derevo | PC*, irá aparecer uma tela informando para pressionar as t
 Ao localizar a linha relativa ao Pen Drive, pressione a tecla @<ENTER>@ para que seja dado o boot pelo Pen Drive. Nesse momento avance para o passo Iniciar a instalação.
 Agora, no caso de pressionar a tecla Del, vai aparecer uma tela azul com cinza. Edite as configurações de boot para que ele seja feito pelo Pen Drive.
 Ao entrar no Setup do *Derevo | PC*, utilizando as teclas de navegação do teclado, vá até a aba _boot_, desça até a opção _Boot Option Priorities_ e na opção _Boot Option #1_, use a tecla @<ENTER>@ para escolher o Pen Drive que esteja usando, em nosso caso: _UEFI: Generic Flash Disk 8.07_.  Uma dica caso não saiba qual opção é o Pen Drive, normalmente um Pen Drive tem uma descrição do tipo: _Generic Flash Disk_ é o número _8.07_ no final do nome refere-se ao tamanho do Pen Drive.
-Depois vá na opção _Hard Drive BBS Priorities_ tecle <*ENTER*> e na opção _Boot Option #1_, dê <@ENTER@> novamente e altere também para o Pen Drive que esteja usando. Use a setas de navegação para isso. Dê @<ESC>@, para voltar a tela anterior, use a tecla <@F4@> para salvar e sair ou vá até a opção *Save & Exit* e escolha a  primeira opção *Save Changes and Exit* e confirme.
+Depois vá na opção _Hard Drive BBS Priorities_ tecle <*ENTER*> e na opção _Boot Option #1_, dê @<ENTER>@ novamente e altere também para o Pen Drive que esteja usando. Use a setas de navegação para isso. Dê @<ESC>@, para voltar a tela anterior, use a tecla @<F4>@ para salvar e sair ou vá até a opção *Save & Exit* e escolha a  primeira opção *Save Changes and Exit* e confirme.
 
  
 h2. %{font-size:16pt}Iniciar a Instalação%
