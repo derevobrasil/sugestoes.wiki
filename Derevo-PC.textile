@@ -1,4 +1,4 @@
-h1. Derevo PC
+h1. Instalar e configurar o Derevo PC
 
 Bem Vindo ao Wiki Derevo PC.
 
